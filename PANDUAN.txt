@@ -1,0 +1,25 @@
+PANDUAN PASANG - BaruLand (sinkronisasi antar device)
+
+ISI PAKET
+- index BaruLand.html   -> timpa file lama di folder proyek (yang asetnya lengkap)
+- lib/                  -> upload folder ini juga (penampil PDF petunjuk)
+- database.rules.json   -> aturan keamanan Firebase Realtime Database
+- firebase.json         -> hanya kalau mau hosting lewat Firebase (kalau tetap GitHub Pages, abaikan)
+
+LANGKAH
+1. Backup index lama, lalu timpa dengan index BaruLand.html yang baru. Upload juga folder lib/.
+2. Firebase Console -> Realtime Database -> tab Rules -> hapus isinya, tempel isi database.rules.json -> Publish.
+   (Aturan lama "auth != null" membuat siapa saja bisa membaca/menghapus semua data.)
+3. Firebase Console -> Authentication -> Sign-in method: pastikan "Anonymous" aktif (sudah aktif).
+4. Buka web di HP (Chrome). Guru: buat kelas -> catat kode. Murid (HP lain): masukkan kode + pilih kelompok.
+
+CARA TES
+- Guru: Dashboard -> Spin sampai semua kelompok dapat urutan -> Mulai Permainan.
+- Murid: hanya kelompok yang gilirannya yang bisa melempar dadu; pion tampil di semua HP.
+- ?cek=1 di alamat  -> daftar gambar/audio/PDF yang tidak ditemukan.
+- ?uji=1 di alamat  -> semua kelompok bisa melempar dadu dari satu HP (mode uji, tanpa pembatasan giliran).
+
+CATATAN
+- Kode kelas = ST + 4 angka. Data kelas dibuat saat guru menekan Buat Kelas dan dihapus saat Reset Room.
+- Soal/kartu muncul hanya di HP kelompok yang sedang giliran; HP lain melihat pion dan skor bergerak.
+- URL Apps Script refleksi masih berupa link /edit; harus diganti dengan URL Web App yang berakhiran /exec agar refleksi terkirim.

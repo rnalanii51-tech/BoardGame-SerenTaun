@@ -1,0 +1,17 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "kelas": {
+      "$kode": {
+        ".read": "auth != null",
+        ".write": "auth != null",
+        ".validate": "$kode.matches(/^ST[0-9]{4}$/)",
+        "jumlahKelompok": { ".validate": "newData.isNumber() && newData.val() >= 4 && newData.val() <= 6" },
+        "status": { ".validate": "newData.isString() && newData.val().length <= 30" },
+        "dataPemain": { "$no": { ".validate": "$no.matches(/^[1-6]$/)" } },
+        "skor": { "$no": { ".validate": "$no.matches(/^[1-6]$/) && newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000" } }
+      }
+    }
+  }
+}
