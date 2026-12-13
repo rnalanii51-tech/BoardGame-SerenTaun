@@ -11298,13 +11298,13 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-database.js";
 
 const firebaseConfig = {
-    apiKey: "AIzaSyBkKUZjOuqoMv4H9edOeOK6260E60taKWk",
-    authDomain: "boardgame-serentaun.firebaseapp.com",
-    databaseURL: "https://boardgame-serentaun-default-rtdb.firebaseio.com",
-    projectId: "boardgame-serentaun",
-    storageBucket: "boardgame-serentaun.firebasestorage.app",
-    messagingSenderId: "362357304526",
-    appId: "1:362357304526:web:bbf10d981ed5892736f49f"
+    apiKey: "AIzaSyBlchyYSPttgk4Eiun32ouB4OxgOfYTvBc",
+    authDomain: "boardgame-c4a5b.firebaseapp.com",
+    databaseURL: "https://boardgame-c4a5b-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "boardgame-c4a5b",
+    storageBucket: "boardgame-c4a5b.firebasestorage.app",
+    messagingSenderId: "234800843636",
+    appId: "1:234800843636:web:9fcc57acdf27ee0642ba21"
 };
 
 const app = initializeApp(firebaseConfig);
@@ -11467,6 +11467,16 @@ function renderPdf(boxId){
 })();
 </script>
 
+
+<script>
+// Popup soal yang terselip di dalam halaman papan (yang di-scale) dipindah ke <body>,
+// supaya ukuran/posisinya mengikuti layar dan tidak kena aturan ".halaman div/textarea/button {position:absolute}"
+(function(){
+  document.querySelectorAll('.halaman [id^="popup"]').forEach(function(el){
+    document.body.appendChild(el);
+  });
+})();
+</script>
 <script>
 // =====================================================================
 //  SINKRONISASI ANTAR DEVICE (Firebase Realtime Database)
@@ -11488,10 +11498,11 @@ function renderPdf(boxId){
   function jml(){ return parseInt(ls('jumlahKelompok')) || 0; }
 
   function tunggu(){
-    return new Promise(function(ok){
+    return new Promise(function(ok, tolak){
       (function cek(){
         if(window.database && window.firebaseReady && window.ref && window.onValue){
-          window.firebaseReady.then(ok, ok);
+          // login anonim harus berhasil dulu, kalau tidak semua akses database akan "Permission denied"
+          window.firebaseReady.then(function(){ ok(); }, function(e){ tolak(e || new Error('Login Firebase gagal')); });
         } else setTimeout(cek, 150);
       })();
     });
@@ -11517,7 +11528,18 @@ function renderPdf(boxId){
   function kelasAwal(n){
     return { jumlahKelompok:n, status:'Belum Dimulai', dibuat:Date.now(), skor:nol(n), game:gameAwal(n) };
   }
-  function gagal(e){ console.error('Sinkron:', e); alert('Gagal terhubung ke server.\n' + (e && e.message ? e.message : e)); }
+  function gagal(e){
+    console.error('Sinkron:', e);
+    var pesan = (e && e.message) ? e.message : String(e);
+    var kode = e && e.code ? ' [' + e.code + ']' : '';
+    var saran = '';
+    if(location.protocol === 'file:'){
+      saran = '\n\nHalaman ini dibuka dari file (file://). Login Firebase tidak jalan di sini. Buka lewat alamat http/https (hosting, atau localhost / Live Server).';
+    } else if(/permission/i.test(pesan)){
+      saran = '\n\nAkses ditolak. Cek: (1) Authentication > Anonymous aktif, (2) Realtime Database > Rules sudah di-Publish.';
+    }
+    alert('Gagal terhubung ke server.\n' + pesan + kode + saran);
+  }
 
   // ---------- state permainan di perangkat ini ----------
   function nilaiDadu(){
