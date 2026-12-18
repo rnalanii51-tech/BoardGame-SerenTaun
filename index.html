@@ -872,9 +872,9 @@ function masukKelas(){
   color:#2f4f6b !important;text-shadow:none !important;
   filter:drop-shadow(0 2px 2px rgba(0,0,0,.35));
 }
-#infoSkorTengah.awanHud{left:503px !important;top:36px !important;width:100px !important;height:52px !important;font-size:22px !important;padding-top:10px}
-#infoPapan.awanHud{left:590px !important;top:52px !important;width:100px !important;height:44px !important;font-size:14px !important;padding-top:8px}
-#infoGiliran.awanHud{left:694px !important;top:52px !important;width:112px !important;height:44px !important;font-size:14px !important;padding-top:8px}
+#infoSkorTengah.awanHud{left:305px !important;top:56px !important;width:112px !important;height:58px !important;font-size:24px !important;padding-top:12px;transform:translate(-50%,-50%)}
+#infoPapan.awanHud{left:925px !important;top:50px !important;width:104px !important;height:46px !important;font-size:15px !important;padding-top:9px;transform:translate(-50%,-50%)}
+#infoGiliran.awanHud{left:1072px !important;top:50px !important;width:auto !important;min-width:120px;height:46px !important;font-size:15px !important;padding:9px 24px 0;transform:translate(-50%,-50%)}
 .awanHud.awanKosong{visibility:hidden}
 </style>
 <script>
@@ -11769,6 +11769,7 @@ function renderPdf(boxId){
     if(!kelompok){ alert('Pilih kelompok!'); return; }
     if(anggota.length === 0){ alert('Masukkan anggota!'); return; }
     if(!kodeInput){ alert('Masukkan kode kelas!'); return; }
+    if(!/^ST[0-9]{4}$/.test(kodeInput)){ alert('Kode kelas salah! Kode terdiri dari huruf ST diikuti 4 angka (contoh: ST1234), dan didapat dari guru.'); return; }
     var no = parseInt(kelompok.value);
     try{
       await tunggu();
@@ -11882,6 +11883,13 @@ function renderPdf(boxId){
 }
 .lencanaWaktuKartu.hampirHabis{background:#ffe3e0;color:#c0261b;border-color:#e08a82;animation:kedipWaktu 1s infinite}
 @keyframes kedipWaktu{50%{opacity:.55}}
+</style>
+
+<style id="cssPerbaikan3">
+#spinLagi,#tutupSpin{position:relative !important}
+#RoomMateri1 .isiMateri,#RoomMateri2 .isiMateri,#RoomMateri3 .isiMateri,#RoomMateri4 .isiMateri,
+#RoomMateri1Guru .isiMateriGuru,#RoomMateri2Guru .isiMateriGuru,#RoomMateri3Guru .isiMateri,#RoomMateri4Guru .isiMateri,
+.isiMateri,.isiMateriGuru{scrollbar-width:thin;scrollbar-color:#8a5a2b rgba(255,255,255,0)}
 </style>
 </body>
 </html>
